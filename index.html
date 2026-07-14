@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务工坊</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧：任务看板 -->
+        <div class="panel panel-tasks">
+            <div class="panel-header">
+                <h1>📋 任务看板</h1>
+                <div class="task-stats">
+                    <span class="stat">总计 <strong id="totalCount">0</strong></span>
+                    <span class="stat">进行中 <strong id="activeCount">0</strong></span>
+                    <span class="stat">已完成 <strong id="doneCount">0</strong></span>
+                </div>
+            </div>
+
+            <div class="task-input-row">
+                <input type="text" id="taskInput" placeholder="输入新任务…" maxlength="60" />
+                <select id="taskPriority">
+                    <option value="low">○ 低</option>
+                    <option value="medium" selected>◐ 中</option>
+                    <option value="high">● 高</option>
+                </select>
+                <button id="addTaskBtn" class="btn btn-primary">＋ 添加</button>
+            </div>
+
+            <div class="task-filters">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="active">进行中</button>
+                <button class="filter-btn" data-filter="done">已完成</button>
+                <button class="filter-btn" data-filter="high">● 高优先级</button>
+            </div>
+
+            <div class="task-list" id="taskList">
+                <!-- 动态渲染 -->
+            </div>
+        </div>
+
+        <!-- 右侧：番茄钟 -->
+        <div class="panel panel-timer">
+            <div class="panel-header">
+                <h1>⏱️ 番茄钟</h1>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">
+                <div class="timer-circle" id="timerCircle">
+                    <svg viewBox="0 0 220 220">
+                        <circle class="progress-bg" cx="110" cy="110" r="100" />
+                        <circle class="progress-ring" id="progressRing" cx="110" cy="110" r="100"
+                            style="stroke-dasharray: 628.32; stroke-dashoffset: 0;" />
+                    </svg>
+                    <div class="timer-text">
+                        <span class="timer-value" id="timerValue">25:00</span>
+                        <span class="timer-label" id="timerLabel">专注中</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="current-task-badge" id="currentTaskBadge" style="display:none;">
+                🎯 当前任务：<span id="currentTaskName"></span>
+            </div>
+
+            <div class="timer-controls">
+                <button id="startBtn" class="btn btn-timer btn-start">▶ 开始</button>
+                <button id="pauseBtn" class="btn btn-timer btn-pause" disabled>⏸ 暂停</button>
+                <button id="resetBtn" class="btn btn-timer btn-reset">⟳ 重置</button>
+            </div>
+
+            <div class="pomodoro-settings">
+                <label>
+                    专注 <input type="number" id="focusTime" value="25" min="1" max="120" /> 分钟
+                </label>
+                <label>
+                    休息 <input type="number" id="breakTime" value="5" min="1" max="30" /> 分钟
+                </label>
+            </div>
+
+            <div class="session-stats">
+                <span>今日完成：<strong id="pomodoroCount">0</strong> 个</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
